@@ -1,5 +1,41 @@
 # VERITY: Autonomous Bounded Agentic Commerce Protocol on Razorpay Rails
 
+## Run the storefront locally
+
+This checkout contains a React interface and a FastAPI service. Use a disposable development environment with no payment credentials. You can inspect the UI, API schema and health endpoint without initiating a checkout.
+
+From the repository root in a Python 3.11 virtual environment:
+
+```sh
+cd backend
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+From a second terminal at the root with Node 22:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open [the storefront](http://localhost:5173), then [the API health check](http://127.0.0.1:8000/api/health). Keep `VITE_API_BASE_URL` unset for the local Vite proxy. The frontend build command is `npm run build` inside `frontend/`.
+
+```mermaid
+flowchart LR
+    UI[React App.jsx] --> V[Vite proxy on 5173]
+    V --> API[FastAPI on 8000]
+    API --> C[Catalog routes]
+    API --> A[Agent routes]
+    API --> M[MCP routes]
+    API --> W[Webhook routes]
+```
+
+The diagram follows [the proxy](frontend/vite.config.js) and [router registrations](backend/app/main.py). The design notes below include proposed mechanisms and performance claims. A local startup check does not establish deployment status, settlement guarantees or benchmark results.
+
+---
+
 > **Formal Specification & Reference Implementation**  
 > *Submitted to the Razorpay AI Builder Track 1: AI Growth & Agentic Commerce*  
 > *Protocol Version: 1.0.0-Enterprise • Formal Classification: Autonomous Financial Systems (AFS-L3)*
