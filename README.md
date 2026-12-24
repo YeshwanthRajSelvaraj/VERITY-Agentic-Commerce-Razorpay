@@ -571,3 +571,7 @@ VERITY-Agentic-Commerce-Razorpay/
 ## ◆ License
 
 Enterprise Academic & Open Source License under MIT. Developed for the Razorpay AI Builder Internship 2026 Buildathon.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
